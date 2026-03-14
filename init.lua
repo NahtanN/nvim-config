@@ -35,3 +35,26 @@ require "autocmds"
 vim.schedule(function()
   require "mappings"
 end)
+
+vim.opt.relativenumber = true
+vim.opt.colorcolumn = "120"
+
+-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+-- vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+
+vim.opt.hlsearch = false
+vim.opt.incsearch = true
+
+vim.opt.clipboard:append("unnamedplus")
+
+if vim.fn.has('wsl') == 1 then
+  vim.api.nvim_create_autocmd('TextYankPost', {
+
+    group = vim.api.nvim_create_augroup('Yank', { clear = true }),
+
+    callback = function()
+      vim.fn.system('clip.exe', vim.fn.getreg('"'))
+    end,
+
+  })
+end
